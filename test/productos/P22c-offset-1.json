@@ -1,0 +1,20 @@
+{
+  "id": "P22c",
+  "description": "Parámetro de listado inválido offset=-1: 422",
+  "request": {
+    "method": "GET",
+    "path": "/products?offset=-1"
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "offset",
+          "code": "invalid_offset"
+        }
+      ]
+    }
+  }
+}

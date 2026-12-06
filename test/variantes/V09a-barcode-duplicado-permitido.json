@@ -1,0 +1,57 @@
+{
+  "id": "V09a",
+  "description": "Barcode repetido entre variantes: 201 (no es único)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-109001",
+        "barcode": "4006381334501",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-109002",
+      "barcode": "4006381334501",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {}
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "barcode": "4006381334501"
+    },
+    "db": {
+      "variant": 2
+    }
+  }
+}

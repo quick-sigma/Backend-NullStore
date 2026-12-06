@@ -1,0 +1,37 @@
+{
+  "id": "C05a",
+  "description": "Segunda Café recibe sufijo -2",
+  "given": {
+    "categories": [
+      {
+        "ref": "c1",
+        "name": "Café",
+        "slug": "cafe"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Café"
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "slug": "cafe-2"
+    },
+    "db": {
+      "category": 2
+    },
+    "db_rows": {
+      "category": [
+        {
+          "id": 2,
+          "slug": "cafe-2"
+        }
+      ]
+    }
+  }
+}

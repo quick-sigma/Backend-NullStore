@@ -1,0 +1,55 @@
+{
+  "id": "C15b",
+  "description": "Listado paginado por parent_id, ordenado por id",
+  "given": {
+    "categories": [
+      {
+        "ref": "a",
+        "name": "A",
+        "slug": "a"
+      },
+      {
+        "ref": "b",
+        "name": "B",
+        "slug": "b",
+        "parent_ref": "a"
+      },
+      {
+        "ref": "c",
+        "name": "C",
+        "slug": "c",
+        "parent_ref": "a"
+      },
+      {
+        "ref": "d",
+        "name": "D",
+        "slug": "d",
+        "parent_ref": "a"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/categories?parent_id=1&limit=2&sort=id"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 2,
+          "name": "B",
+          "parent_id": 1
+        },
+        {
+          "id": 3,
+          "name": "C",
+          "parent_id": 1
+        }
+      ],
+      "total": 3,
+      "limit": 2,
+      "offset": 0
+    }
+  }
+}

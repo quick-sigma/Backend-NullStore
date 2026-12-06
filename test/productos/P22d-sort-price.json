@@ -1,0 +1,20 @@
+{
+  "id": "P22d",
+  "description": "Parámetro de listado inválido sort=price: 422",
+  "request": {
+    "method": "GET",
+    "path": "/products?sort=price"
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "sort",
+          "code": "invalid_sort"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C15c",
+  "description": "GET de categoría existente",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/categories/1"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "Raíz",
+      "slug": "raiz",
+      "parent_id": null
+    }
+  }
+}

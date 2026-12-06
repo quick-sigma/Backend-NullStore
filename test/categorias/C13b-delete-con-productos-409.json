@@ -1,0 +1,46 @@
+{
+  "id": "C13b",
+  "description": "DELETE de categoría con productos: 409",
+  "given": {
+    "categories": [
+      {
+        "ref": "c",
+        "name": "C",
+        "slug": "c"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p",
+        "name": "Producto",
+        "sku": "NS-400001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "c"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/categories/1"
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "id",
+          "code": "has_products"
+        }
+      ]
+    },
+    "db": {
+      "category": 1,
+      "product": 1
+    }
+  }
+}

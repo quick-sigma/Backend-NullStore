@@ -1,0 +1,24 @@
+{
+  "id": "C04",
+  "description": "Slug generado desde Café Münu → cafe-munu",
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Café Münu"
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "slug": "cafe-munu"
+    },
+    "db_rows": {
+      "category": [
+        {
+          "slug": "cafe-munu"
+        }
+      ]
+    }
+  }
+}

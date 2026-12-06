@@ -1,0 +1,33 @@
+{
+  "id": "C01",
+  "description": "Crear categoría raíz: 201 con slug autogenerado",
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Raíz"
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "name": "Raíz",
+      "slug": "raiz",
+      "parent_id": null
+    },
+    "db": {
+      "category": 1
+    },
+    "db_rows": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Raíz",
+          "slug": "raiz",
+          "parent_id": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "V15b",
+  "description": "GET de variante inexistente: 404",
+  "request": {
+    "method": "GET",
+    "path": "/variants/999"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

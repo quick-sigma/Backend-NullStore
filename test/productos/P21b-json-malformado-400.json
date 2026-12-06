@@ -1,0 +1,28 @@
+{
+  "id": "P21b",
+  "description": "JSON malformado: 400",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body_raw": "{\"name\": \"x\","
+  },
+  "expect": {
+    "status": 400,
+    "body": {
+      "code": "malformed_json",
+      "errors": []
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

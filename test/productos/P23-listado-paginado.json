@@ -1,0 +1,72 @@
+{
+  "id": "P23",
+  "description": "Listado paginado y ordenado por nombre",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Alfa",
+        "sku": "NS-300001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      },
+      {
+        "ref": "p2",
+        "name": "Beta",
+        "sku": "NS-300002",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      },
+      {
+        "ref": "p3",
+        "name": "Gamma",
+        "sku": "NS-300003",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/products?sort=name&limit=2"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 1,
+          "name": "Alfa",
+          "sku": "NS-300001"
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "sku": "NS-300002"
+        }
+      ],
+      "total": 3,
+      "limit": 2,
+      "offset": 0
+    }
+  }
+}

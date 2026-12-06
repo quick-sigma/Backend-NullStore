@@ -1,0 +1,24 @@
+{
+  "id": "C14a",
+  "description": "GET del árbol de 1000 niveles: 200 y 1000 nodos",
+  "given": {
+    "sql": [
+      "INSERT INTO category (id, parent_id, name, slug) VALUES (1, NULL, 'N0', 'n0');",
+      "WITH RECURSIVE seq(n) AS (SELECT 2 UNION ALL SELECT n + 1 FROM seq WHERE n < 1000) INSERT INTO category (id, parent_id, name, slug) SELECT n, n - 1, 'N' || (n - 1), 'n' || (n - 1) FROM seq;"
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/categories/1/tree"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "root_id": 1,
+      "count": 1000
+    },
+    "db": {
+      "category": 1000
+    }
+  }
+}

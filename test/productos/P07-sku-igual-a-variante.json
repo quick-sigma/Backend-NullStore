@@ -1,0 +1,63 @@
+{
+  "id": "P07",
+  "description": "SKU de producto que ya existe como SKU de variante: 409 (espacio global producto+variante)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-888887",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "product_ref": "p1",
+        "sku": "NS-888888",
+        "barcode": "4006381334075",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-888888",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "duplicate_sku"
+        }
+      ]
+    },
+    "db": {
+      "product": 1,
+      "variant": 1
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "V06",
+  "description": "Precio USD 12.34 convertido a 11723 CLP",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "exchange_rates": [
+      {
+        "base": "USD",
+        "quote": "CLP",
+        "rate": 950,
+        "fetched_at": "2026-01-01T00:00:00Z",
+        "valid_until": "2099-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-105002",
+      "barcode": "4006381334303",
+      "price": 12.34,
+      "currency": "USD",
+      "attrs": {}
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "price": 11723
+    },
+    "db": {
+      "variant": 1
+    },
+    "db_rows": {
+      "variant": [
+        {
+          "sku": "NS-105002",
+          "price_clp": 11723
+        }
+      ]
+    }
+  }
+}

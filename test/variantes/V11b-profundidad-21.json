@@ -1,0 +1,230 @@
+{
+  "id": "V11b",
+  "description": "Variantes anidadas a profundidad 21: 422 too_deep",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-112001",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-112001",
+          "barcode": "4006381334815",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {},
+          "children": [
+            {
+              "sku": "NS-112002",
+              "barcode": "4006381334822",
+              "price": 1000,
+              "currency": "CLP",
+              "attrs": {},
+              "children": [
+                {
+                  "sku": "NS-112003",
+                  "barcode": "4006381334839",
+                  "price": 1000,
+                  "currency": "CLP",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "sku": "NS-112004",
+                      "barcode": "4006381334846",
+                      "price": 1000,
+                      "currency": "CLP",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "sku": "NS-112005",
+                          "barcode": "4006381334853",
+                          "price": 1000,
+                          "currency": "CLP",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "sku": "NS-112006",
+                              "barcode": "4006381334860",
+                              "price": 1000,
+                              "currency": "CLP",
+                              "attrs": {},
+                              "children": [
+                                {
+                                  "sku": "NS-112007",
+                                  "barcode": "4006381334877",
+                                  "price": 1000,
+                                  "currency": "CLP",
+                                  "attrs": {},
+                                  "children": [
+                                    {
+                                      "sku": "NS-112008",
+                                      "barcode": "4006381334884",
+                                      "price": 1000,
+                                      "currency": "CLP",
+                                      "attrs": {},
+                                      "children": [
+                                        {
+                                          "sku": "NS-112009",
+                                          "barcode": "4006381334891",
+                                          "price": 1000,
+                                          "currency": "CLP",
+                                          "attrs": {},
+                                          "children": [
+                                            {
+                                              "sku": "NS-112010",
+                                              "barcode": "4006381334907",
+                                              "price": 1000,
+                                              "currency": "CLP",
+                                              "attrs": {},
+                                              "children": [
+                                                {
+                                                  "sku": "NS-112011",
+                                                  "barcode": "4006381334914",
+                                                  "price": 1000,
+                                                  "currency": "CLP",
+                                                  "attrs": {},
+                                                  "children": [
+                                                    {
+                                                      "sku": "NS-112012",
+                                                      "barcode": "4006381334921",
+                                                      "price": 1000,
+                                                      "currency": "CLP",
+                                                      "attrs": {},
+                                                      "children": [
+                                                        {
+                                                          "sku": "NS-112013",
+                                                          "barcode": "4006381334938",
+                                                          "price": 1000,
+                                                          "currency": "CLP",
+                                                          "attrs": {},
+                                                          "children": [
+                                                            {
+                                                              "sku": "NS-112014",
+                                                              "barcode": "4006381334945",
+                                                              "price": 1000,
+                                                              "currency": "CLP",
+                                                              "attrs": {},
+                                                              "children": [
+                                                                {
+                                                                  "sku": "NS-112015",
+                                                                  "barcode": "4006381334952",
+                                                                  "price": 1000,
+                                                                  "currency": "CLP",
+                                                                  "attrs": {},
+                                                                  "children": [
+                                                                    {
+                                                                      "sku": "NS-112016",
+                                                                      "barcode": "4006381334969",
+                                                                      "price": 1000,
+                                                                      "currency": "CLP",
+                                                                      "attrs": {},
+                                                                      "children": [
+                                                                        {
+                                                                          "sku": "NS-112017",
+                                                                          "barcode": "4006381334976",
+                                                                          "price": 1000,
+                                                                          "currency": "CLP",
+                                                                          "attrs": {},
+                                                                          "children": [
+                                                                            {
+                                                                              "sku": "NS-112018",
+                                                                              "barcode": "4006381334983",
+                                                                              "price": 1000,
+                                                                              "currency": "CLP",
+                                                                              "attrs": {},
+                                                                              "children": [
+                                                                                {
+                                                                                  "sku": "NS-112019",
+                                                                                  "barcode": "4006381334990",
+                                                                                  "price": 1000,
+                                                                                  "currency": "CLP",
+                                                                                  "attrs": {},
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "sku": "NS-112020",
+                                                                                      "barcode": "40063813341005",
+                                                                                      "price": 1000,
+                                                                                      "currency": "CLP",
+                                                                                      "attrs": {},
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "sku": "NS-112021",
+                                                                                          "barcode": "4006381334808",
+                                                                                          "price": 1000,
+                                                                                          "currency": "CLP",
+                                                                                          "attrs": {}
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants",
+          "code": "too_deep"
+        }
+      ]
+    },
+    "db": {
+      "product": 0,
+      "variant": 0
+    }
+  }
+}

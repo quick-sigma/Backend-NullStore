@@ -1,0 +1,64 @@
+{
+  "id": "V03b",
+  "description": "PATCH de A bajo su hija B en variantes: ciclo",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-900010",
+        "barcode": "4006381333931",
+        "price_clp": 1000,
+        "attrs": {},
+        "children": [
+          {
+            "ref": "v2",
+            "sku": "NS-900011",
+            "barcode": "4006381333931",
+            "price_clp": 1000,
+            "attrs": {}
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/variants/1",
+    "body": {
+      "parent_id": 2
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "parent_id",
+          "code": "cycle"
+        }
+      ]
+    }
+  }
+}

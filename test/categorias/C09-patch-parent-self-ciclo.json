@@ -1,0 +1,40 @@
+{
+  "id": "C09",
+  "description": "PATCH parent_id = id: ciclo",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/categories/1",
+    "body": {
+      "parent_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "parent_id",
+          "code": "cycle"
+        }
+      ]
+    },
+    "db_rows": {
+      "category": [
+        {
+          "id": 1,
+          "parent_id": null
+        }
+      ]
+    }
+  }
+}

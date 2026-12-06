@@ -1,0 +1,41 @@
+{
+  "id": "P21d",
+  "description": "Campo desconocido en el payload: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000021",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "desconocido": true
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "desconocido",
+          "code": "unknown_field"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

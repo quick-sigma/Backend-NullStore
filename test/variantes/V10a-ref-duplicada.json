@@ -1,0 +1,58 @@
+{
+  "id": "V10a",
+  "description": "Dos variantes anidadas con la misma ref: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-110001",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-110001-A",
+          "barcode": "4006381334518",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {},
+          "ref": "a"
+        },
+        {
+          "sku": "NS-110001-B",
+          "barcode": "4006381334525",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {},
+          "ref": "a"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants[1].ref",
+          "code": "duplicate_ref"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

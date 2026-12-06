@@ -1,4 +1,4 @@
-use backend::{ApiDoc, app};
+use backend::{ApiDoc, try_app};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
@@ -11,9 +11,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .init();
 
-    let router = app().merge(
-        SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", ApiDoc::openapi()),
-    );
+    let router = try_app()?
+        .merge(SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", ApiDoc::openapi()));
 
     let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_owned());
     let addr = format!("0.0.0.0:{port}");

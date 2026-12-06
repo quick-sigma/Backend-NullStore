@@ -1,0 +1,74 @@
+{
+  "id": "V02a",
+  "description": "parent_id de una variante de otro producto: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      },
+      {
+        "ref": "p2",
+        "name": "Otro",
+        "sku": "NS-900001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v2",
+        "product_ref": "p2",
+        "sku": "NS-900001-A",
+        "barcode": "4006381334327",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-100010",
+      "barcode": "4006381334303",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {},
+      "parent_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "parent_id",
+          "code": "invalid_parent"
+        }
+      ]
+    },
+    "db": {
+      "variant": 1
+    }
+  }
+}

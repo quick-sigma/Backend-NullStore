@@ -1,0 +1,33 @@
+{
+  "id": "C02",
+  "description": "Crear categoría hija de una existente",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Hija",
+      "parent_id": 1
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "name": "Hija",
+      "slug": "hija",
+      "parent_id": 1
+    },
+    "db": {
+      "category": 2
+    }
+  }
+}

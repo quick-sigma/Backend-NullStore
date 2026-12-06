@@ -1,0 +1,47 @@
+{
+  "id": "P01",
+  "description": "Crear producto mínimo válido: 201 y métrica creada",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Camiseta básica",
+      "sku": "NS-000001",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "name": "Camiseta básica",
+      "sku": "NS-000001",
+      "status": "draft",
+      "category_id": 1,
+      "description_md": "",
+      "created_at": "$rfc3339",
+      "updated_at": "$rfc3339",
+      "images": [],
+      "variants": []
+    },
+    "db": {
+      "category": 1,
+      "product": 1,
+      "product_metric": 1,
+      "variant": 0,
+      "product_image": 0
+    }
+  }
+}

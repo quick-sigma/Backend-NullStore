@@ -1,0 +1,50 @@
+{
+  "id": "V15a",
+  "description": "GET de variante existente",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-900020",
+        "barcode": "4006381333931",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/variants/1"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "product_id": 1,
+      "sku": "NS-900020",
+      "parent_id": null,
+      "children": []
+    }
+  }
+}

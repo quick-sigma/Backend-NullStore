@@ -1,0 +1,77 @@
+{
+  "id": "V01",
+  "description": "Crear variante raíz con una subvariante anidada",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-100001",
+      "barcode": "4006381334303",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {
+        "color": "rojo"
+      },
+      "children": [
+        {
+          "ref": "c1",
+          "sku": "NS-100002",
+          "barcode": "4006381334310",
+          "price": 21990,
+          "currency": "CLP",
+          "attrs": {
+            "talla": "M"
+          }
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "product_id": 1,
+      "parent_id": null,
+      "sku": "NS-100001",
+      "price": 19990,
+      "attrs": {
+        "color": "rojo"
+      },
+      "children": [
+        {
+          "sku": "NS-100002",
+          "price": 21990,
+          "attrs": {
+            "talla": "M"
+          },
+          "children": []
+        }
+      ]
+    },
+    "db": {
+      "variant": 2
+    }
+  }
+}

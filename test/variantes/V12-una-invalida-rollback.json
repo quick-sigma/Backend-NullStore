@@ -1,0 +1,60 @@
+{
+  "id": "V12",
+  "description": "Una variante anidada inválida revierte todo el alta",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-113001",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-113001-OK",
+          "barcode": "4006381334907",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {},
+          "ref": "ok"
+        },
+        {
+          "sku": "NS-113001-BAD",
+          "barcode": "7500000000001",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {},
+          "ref": "bad"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants[1].barcode",
+          "code": "invalid_barcode"
+        }
+      ]
+    },
+    "db": {
+      "product": 0,
+      "variant": 0,
+      "product_metric": 0
+    }
+  }
+}

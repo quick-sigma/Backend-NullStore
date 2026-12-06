@@ -1,0 +1,97 @@
+{
+  "id": "V14",
+  "description": "GET del árbol de variantes ordenado por id",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "r",
+        "product_ref": "p1",
+        "sku": "NS-120001",
+        "barcode": "4006381333931",
+        "price_clp": 1000,
+        "attrs": {},
+        "children": [
+          {
+            "ref": "c1",
+            "sku": "NS-120002",
+            "barcode": "4006381334914",
+            "price_clp": 1100,
+            "attrs": {},
+            "children": [
+              {
+                "ref": "g",
+                "sku": "NS-120003",
+                "barcode": "4006381334921",
+                "price_clp": 1200,
+                "attrs": {}
+              }
+            ]
+          },
+          {
+            "ref": "c2",
+            "sku": "NS-120004",
+            "barcode": "4006381334938",
+            "price_clp": 1300,
+            "attrs": {}
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/products/1/variants"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "product_id": 1,
+      "count": 4,
+      "variants": [
+        {
+          "id": 1,
+          "sku": "NS-120001",
+          "parent_id": null,
+          "children": [
+            {
+              "id": 2,
+              "sku": "NS-120002",
+              "children": [
+                {
+                  "id": 3,
+                  "sku": "NS-120003",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "sku": "NS-120004",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

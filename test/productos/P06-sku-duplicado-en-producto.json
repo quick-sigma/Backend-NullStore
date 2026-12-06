@@ -1,0 +1,54 @@
+{
+  "id": "P06",
+  "description": "SKU ya usado por otro producto: 409 sin crear nada",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-777777",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Otro producto",
+      "sku": "NS-777777",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "duplicate_sku"
+        }
+      ]
+    },
+    "db": {
+      "product": 1,
+      "product_metric": 0
+    }
+  }
+}

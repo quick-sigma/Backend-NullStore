@@ -1,0 +1,15 @@
+{
+  "id": "P20c",
+  "description": "DELETE de producto inexistente: 404",
+  "request": {
+    "method": "DELETE",
+    "path": "/products/999999"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

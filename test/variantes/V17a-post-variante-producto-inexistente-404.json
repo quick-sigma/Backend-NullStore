@@ -1,0 +1,22 @@
+{
+  "id": "V17a",
+  "description": "POST de variante sobre producto inexistente: 404",
+  "request": {
+    "method": "POST",
+    "path": "/products/999/variants",
+    "body": {
+      "sku": "NS-170001",
+      "barcode": "4006381334945",
+      "price": 1000,
+      "currency": "CLP",
+      "attrs": {}
+    }
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "P20a",
+  "description": "DELETE de producto con variantes: 409",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200020",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "product_ref": "p1",
+        "sku": "NS-200020-A",
+        "barcode": "4006381334204",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/products/1"
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "id",
+          "code": "has_variants"
+        }
+      ]
+    },
+    "db": {
+      "product": 1,
+      "variant": 1
+    }
+  }
+}

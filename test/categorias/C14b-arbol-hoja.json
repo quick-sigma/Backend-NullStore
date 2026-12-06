@@ -1,0 +1,30 @@
+{
+  "id": "C14b",
+  "description": "GET del árbol de una hoja: solo su nodo",
+  "given": {
+    "sql": [
+      "INSERT INTO category (id, parent_id, name, slug) VALUES (1, NULL, 'N0', 'n0');",
+      "WITH RECURSIVE seq(n) AS (SELECT 2 UNION ALL SELECT n + 1 FROM seq WHERE n < 1000) INSERT INTO category (id, parent_id, name, slug) SELECT n, n - 1, 'N' || (n - 1), 'n' || (n - 1) FROM seq;"
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/categories/1000/tree"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "root_id": 1000,
+      "count": 1,
+      "nodes": [
+        {
+          "id": 1000,
+          "parent_id": 999,
+          "name": "N999",
+          "slug": "n999",
+          "depth": 0
+        }
+      ]
+    }
+  }
+}

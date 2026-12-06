@@ -1,0 +1,49 @@
+{
+  "id": "P13",
+  "description": "Imagen con esquema javascript: rechazada",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000013",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "images": [
+        {
+          "url": "javascript:alert(1)",
+          "alt": "",
+          "position": 0,
+          "is_primary": true
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "images[0].url",
+          "code": "invalid_url"
+        }
+      ]
+    },
+    "db": {
+      "product": 0,
+      "product_image": 0
+    }
+  }
+}

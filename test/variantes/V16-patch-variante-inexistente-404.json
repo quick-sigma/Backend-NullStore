@@ -1,0 +1,18 @@
+{
+  "id": "V16",
+  "description": "PATCH de variante inexistente: 404",
+  "request": {
+    "method": "PATCH",
+    "path": "/variants/999",
+    "body": {
+      "price": 1000
+    }
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

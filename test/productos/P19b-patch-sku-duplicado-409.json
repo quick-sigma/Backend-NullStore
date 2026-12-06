@@ -1,0 +1,59 @@
+{
+  "id": "P19b",
+  "description": "PATCH con SKU de otro producto: 409",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      },
+      {
+        "ref": "p2",
+        "name": "Producto base",
+        "sku": "NS-200002",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/products/1",
+    "body": {
+      "sku": "NS-200002"
+    }
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "duplicate_sku"
+        }
+      ]
+    },
+    "db": {
+      "product": 2
+    }
+  }
+}

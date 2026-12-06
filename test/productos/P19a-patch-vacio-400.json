@@ -1,0 +1,41 @@
+{
+  "id": "P19a",
+  "description": "PATCH con cuerpo vacío: 400",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/products/1",
+    "body": {}
+  },
+  "expect": {
+    "status": 400,
+    "body": {
+      "code": "bad_request",
+      "errors": []
+    },
+    "db": {
+      "product": 1
+    }
+  }
+}

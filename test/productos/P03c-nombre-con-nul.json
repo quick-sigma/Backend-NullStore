@@ -1,0 +1,40 @@
+{
+  "id": "P03c",
+  "description": "Rechazar nombre con carácter de control U+0000",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Camiseta\u0000Roja",
+      "sku": "NS-000003",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "name",
+          "code": "invalid_chars"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

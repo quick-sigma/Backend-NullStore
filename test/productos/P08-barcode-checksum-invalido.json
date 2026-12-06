@@ -1,0 +1,40 @@
+{
+  "id": "P08",
+  "description": "Barcode EAN-13 con checksum inválido: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000008",
+      "barcode": "7500000000001",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "barcode",
+          "code": "invalid_barcode"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

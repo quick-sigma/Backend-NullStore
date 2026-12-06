@@ -1,0 +1,520 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nullstore.local/schemas/golden-case.json",
+  "title": "Caso del golden set",
+  "description": "Un caso observable e independiente del golden set. Un archivo por caso.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "description",
+    "request",
+    "expect"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[PCV][0-9]{2}[a-z]?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "notes": {
+      "type": "string"
+    },
+    "given": {
+      "$ref": "#/definitions/given"
+    },
+    "request": {
+      "$ref": "#/definitions/request"
+    },
+    "then": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/step"
+      }
+    },
+    "expect": {
+      "$ref": "#/definitions/expect"
+    }
+  },
+  "definitions": {
+    "given": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/categoryFixture"
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/productFixture"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/imageFixture"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/variantFixture"
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/metricFixture"
+          }
+        },
+        "exchange_rates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/rateFixture"
+          }
+        },
+        "sql": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "idRef": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "$ref": "#/definitions/ref"
+            }
+          }
+        }
+      ]
+    },
+    "nullableIdRef": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$ref"
+          ],
+          "properties": {
+            "$ref": {
+              "$ref": "#/definitions/ref"
+            }
+          }
+        }
+      ]
+    },
+    "categoryFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "slug"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parent_ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "parent_id": {
+          "$ref": "#/definitions/nullableIdRef"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      }
+    },
+    "productFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sku",
+        "barcode",
+        "brand",
+        "status",
+        "category_id"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "description_md": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "barcode": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "category_id": {
+          "$ref": "#/definitions/idRef"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/imageFixture"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/variantFixture"
+          }
+        }
+      }
+    },
+    "imageFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "product_ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "product_id": {
+          "$ref": "#/definitions/idRef"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alt": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_primary": {
+          "type": "boolean"
+        }
+      }
+    },
+    "variantFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sku",
+        "barcode",
+        "price_clp"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "product_ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "product_id": {
+          "$ref": "#/definitions/idRef"
+        },
+        "parent_ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "parent_id": {
+          "$ref": "#/definitions/nullableIdRef"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "barcode": {
+          "type": "string"
+        },
+        "price_clp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attrs": {
+          "type": "object"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/variantFixture"
+          }
+        }
+      }
+    },
+    "metricFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product_ref"
+      ],
+      "properties": {
+        "product_ref": {
+          "$ref": "#/definitions/ref"
+        },
+        "product_id": {
+          "$ref": "#/definitions/idRef"
+        },
+        "views": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "add_to_cart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "purchases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rating_avg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rating_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "rateFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "quote",
+        "rate",
+        "valid_until"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "enum": [
+            "USD"
+          ]
+        },
+        "quote": {
+          "type": "string",
+          "enum": [
+            "CLP"
+          ]
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "valid_until": {
+          "type": "string"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "path"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {},
+        "body_raw": {
+          "type": "string"
+        },
+        "pad": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "bytes"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "body"
+          ],
+          "not": {
+            "required": [
+              "body_raw"
+            ]
+          }
+        },
+        {
+          "required": [
+            "body_raw"
+          ],
+          "not": {
+            "required": [
+              "body"
+            ]
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "body"
+                ]
+              },
+              {
+                "required": [
+                  "body_raw"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request",
+        "expect"
+      ],
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/request"
+        },
+        "expect": {
+          "$ref": "#/definitions/expect"
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "body": {},
+        "db": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "db_rows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

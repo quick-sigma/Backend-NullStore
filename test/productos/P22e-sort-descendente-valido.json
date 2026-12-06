@@ -1,0 +1,57 @@
+{
+  "id": "P22e",
+  "description": "sort=-name es un orden permitido",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Alfa",
+        "sku": "NS-300001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      },
+      {
+        "ref": "p2",
+        "name": "Beta",
+        "sku": "NS-300002",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/products?sort=-name"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 2,
+          "name": "Beta"
+        },
+        {
+          "id": 1,
+          "name": "Alfa"
+        }
+      ],
+      "total": 2
+    }
+  }
+}

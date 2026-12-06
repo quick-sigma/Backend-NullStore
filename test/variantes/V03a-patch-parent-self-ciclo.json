@@ -1,0 +1,63 @@
+{
+  "id": "V03a",
+  "description": "PATCH parent_id = id en variante: ciclo",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-900010",
+        "barcode": "4006381333931",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/variants/1",
+    "body": {
+      "parent_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "parent_id",
+          "code": "cycle"
+        }
+      ]
+    },
+    "db_rows": {
+      "variant": [
+        {
+          "id": 1,
+          "parent_id": null
+        }
+      ]
+    }
+  }
+}

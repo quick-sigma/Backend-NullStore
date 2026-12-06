@@ -1,0 +1,51 @@
+{
+  "id": "V10d",
+  "description": "parent_ref igual a su propia ref: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-110004",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-110004-A",
+          "barcode": "4006381334563",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {},
+          "ref": "a",
+          "parent_ref": "a"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants[0].parent_ref",
+          "code": "cycle"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

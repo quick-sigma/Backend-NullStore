@@ -1,0 +1,53 @@
+{
+  "id": "P19c",
+  "description": "PATCH válido actualiza updated_at",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/products/1",
+    "body": {
+      "name": "Actualizado"
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "Actualizado",
+      "sku": "NS-200001",
+      "updated_at": "$rfc3339"
+    },
+    "db_rows": {
+      "product": [
+        {
+          "id": 1,
+          "name": "Actualizado",
+          "updated_at": {
+            "$gt": "2026-01-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  }
+}

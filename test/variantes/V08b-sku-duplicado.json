@@ -1,0 +1,62 @@
+{
+  "id": "V08b",
+  "description": "SKU de variante ya existente: 409",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-888888",
+        "barcode": "4006381333931",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-888888",
+      "barcode": "4006381334303",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {}
+    }
+  },
+  "expect": {
+    "status": 409,
+    "body": {
+      "code": "conflict",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "duplicate_sku"
+        }
+      ]
+    },
+    "db": {
+      "variant": 1
+    }
+  }
+}

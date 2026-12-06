@@ -1,0 +1,42 @@
+{
+  "id": "C12",
+  "description": "PATCH parent_id null mueve la categoría a la raíz",
+  "given": {
+    "categories": [
+      {
+        "ref": "a",
+        "name": "A",
+        "slug": "a"
+      },
+      {
+        "ref": "b",
+        "name": "B",
+        "slug": "b",
+        "parent_ref": "a"
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/categories/2",
+    "body": {
+      "parent_id": null
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 2,
+      "parent_id": null,
+      "slug": "b"
+    },
+    "db_rows": {
+      "category": [
+        {
+          "id": 2,
+          "parent_id": null
+        }
+      ]
+    }
+  }
+}

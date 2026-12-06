@@ -1,0 +1,15 @@
+{
+  "id": "C15a",
+  "description": "GET de categoría inexistente: 404",
+  "request": {
+    "method": "GET",
+    "path": "/categories/999999"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

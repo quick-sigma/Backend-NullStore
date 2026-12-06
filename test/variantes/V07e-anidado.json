@@ -1,0 +1,56 @@
+{
+  "id": "V07e",
+  "description": "Atributos de variante: anidado",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-10705",
+      "barcode": "4006381334754",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {
+        "color": {
+          "hex": "#fff"
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "attrs",
+          "code": "invalid_attrs"
+        }
+      ]
+    },
+    "db": {
+      "variant": 0
+    }
+  }
+}

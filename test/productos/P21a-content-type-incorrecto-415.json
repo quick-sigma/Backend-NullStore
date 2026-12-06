@@ -1,0 +1,38 @@
+{
+  "id": "P21a",
+  "description": "Content-Type text/plain: 415",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000021",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 415,
+    "body": {
+      "code": "unsupported_media_type",
+      "errors": []
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

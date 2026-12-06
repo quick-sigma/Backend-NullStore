@@ -1,0 +1,15 @@
+{
+  "id": "P24",
+  "description": "Filtro por categoría sin productos devuelve lista vacía",
+  "request": {
+    "method": "GET",
+    "path": "/products?category_id=999"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "items": [],
+      "total": 0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "P18b",
+  "description": "GET /products/by-sku/{sku} devuelve la ficha completa",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200001",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/products/by-sku/NS-200001"
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "sku": "NS-200001",
+      "category_id": 1
+    },
+    "db": {
+      "product": 1
+    }
+  }
+}

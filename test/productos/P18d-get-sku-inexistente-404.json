@@ -1,0 +1,15 @@
+{
+  "id": "P18d",
+  "description": "GET by-sku de un SKU inexistente: 404 con envelope",
+  "request": {
+    "method": "GET",
+    "path": "/products/by-sku/NS-NOEXISTE"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

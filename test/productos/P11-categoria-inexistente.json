@@ -1,0 +1,31 @@
+{
+  "id": "P11",
+  "description": "category_id inexistente: 422 de campo y sin fila",
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000011",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 999
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "category_id",
+          "code": "not_found"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

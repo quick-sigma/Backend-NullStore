@@ -1,0 +1,100 @@
+{
+  "id": "P02",
+  "description": "Crear producto con una imagen por URL y dos variantes anidadas",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Polera",
+      "sku": "NS-000002",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "images": [
+        {
+          "url": "https://cdn.nullstore.dev/p/polera-frente.jpg",
+          "alt": "Frente",
+          "position": 0,
+          "is_primary": true
+        }
+      ],
+      "variants": [
+        {
+          "ref": "v1",
+          "sku": "NS-000002-R",
+          "barcode": "4006381334020",
+          "price": 19990,
+          "currency": "CLP",
+          "attrs": {
+            "color": "rojo"
+          },
+          "children": [
+            {
+              "ref": "v1b",
+              "sku": "NS-000002-R-B",
+              "barcode": "4006381334037",
+              "price": 21990,
+              "currency": "CLP",
+              "attrs": {
+                "talla": "M"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "id": "$id",
+      "sku": "NS-000002",
+      "images": [
+        {
+          "id": "$id",
+          "url": "https://cdn.nullstore.dev/p/polera-frente.jpg",
+          "alt": "Frente",
+          "position": 0,
+          "is_primary": true
+        }
+      ],
+      "variants": [
+        {
+          "id": "$id",
+          "sku": "NS-000002-R",
+          "parent_id": null,
+          "price": 19990,
+          "attrs": {
+            "color": "rojo"
+          },
+          "children": [
+            {
+              "sku": "NS-000002-R-B",
+              "price": 21990,
+              "attrs": {
+                "talla": "M"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "db": {
+      "product": 1,
+      "product_image": 1,
+      "variant": 2,
+      "product_metric": 1
+    }
+  }
+}

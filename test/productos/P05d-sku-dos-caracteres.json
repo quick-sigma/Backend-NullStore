@@ -1,0 +1,40 @@
+{
+  "id": "P05d",
+  "description": "Rechazar SKU \"AB\" (dos-caracteres)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "AB",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "invalid_length"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

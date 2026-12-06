@@ -1,0 +1,54 @@
+{
+  "id": "P14b",
+  "description": "Dos imágenes con la misma posición: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000014",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "images": [
+        {
+          "url": "https://cdn.nullstore.dev/a.jpg",
+          "alt": "",
+          "position": 0,
+          "is_primary": true
+        },
+        {
+          "url": "https://cdn.nullstore.dev/b.jpg",
+          "alt": "",
+          "position": 0,
+          "is_primary": false
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "images",
+          "code": "duplicate_position"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

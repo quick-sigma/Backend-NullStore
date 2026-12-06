@@ -1,0 +1,750 @@
+{
+  "id": "V11a",
+  "description": "Más de 100 variantes en un alta: 422 y rollback",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-111001",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-111000",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111001",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111002",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111003",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111004",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111005",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111006",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111007",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111008",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111009",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111010",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111011",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111012",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111013",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111014",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111015",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111016",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111017",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111018",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111019",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111020",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111021",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111022",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111023",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111024",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111025",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111026",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111027",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111028",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111029",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111030",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111031",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111032",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111033",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111034",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111035",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111036",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111037",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111038",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111039",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111040",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111041",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111042",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111043",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111044",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111045",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111046",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111047",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111048",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111049",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111050",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111051",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111052",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111053",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111054",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111055",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111056",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111057",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111058",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111059",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111060",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111061",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111062",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111063",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111064",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111065",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111066",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111067",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111068",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111069",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111070",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111071",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111072",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111073",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111074",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111075",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111076",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111077",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111078",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111079",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111080",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111081",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111082",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111083",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111084",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111085",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111086",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111087",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111088",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111089",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111090",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111091",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111092",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111093",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111094",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111095",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111096",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111097",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111098",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-111099",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-1110100",
+          "barcode": "4006381334600",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants",
+          "code": "too_many"
+        }
+      ]
+    },
+    "db": {
+      "product": 0,
+      "variant": 0
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "P17",
+  "description": "Una variante anidada inválida aborta el alta del producto (rollback)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "NS-000017",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1,
+      "variants": [
+        {
+          "sku": "NS-000017-A",
+          "barcode": "4006381334174",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        },
+        {
+          "sku": "NS-000017-B",
+          "barcode": "7500000000001",
+          "price": 1000,
+          "currency": "CLP",
+          "attrs": {}
+        }
+      ]
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "variants[1].barcode",
+          "code": "invalid_barcode"
+        }
+      ]
+    },
+    "db": {
+      "product": 0,
+      "variant": 0,
+      "product_metric": 0
+    }
+  }
+}

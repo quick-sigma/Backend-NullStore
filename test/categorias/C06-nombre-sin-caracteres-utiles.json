@@ -1,0 +1,26 @@
+{
+  "id": "C06",
+  "description": "Nombre sin caracteres útiles no puede generar slug",
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "!!!"
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "name",
+          "code": "slug_underivable"
+        }
+      ]
+    },
+    "db": {
+      "category": 0
+    }
+  }
+}

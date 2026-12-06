@@ -1,0 +1,40 @@
+{
+  "id": "P05c",
+  "description": "Rechazar SKU \"ns-1\" (minusculas)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products",
+    "body": {
+      "name": "Producto",
+      "sku": "ns-1",
+      "barcode": "4006381333931",
+      "brand": "Nullstore",
+      "status": "draft",
+      "category_id": 1
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "sku",
+          "code": "invalid_format"
+        }
+      ]
+    },
+    "db": {
+      "product": 0
+    }
+  }
+}

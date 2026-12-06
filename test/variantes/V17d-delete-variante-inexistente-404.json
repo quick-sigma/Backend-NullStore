@@ -1,0 +1,15 @@
+{
+  "id": "V17d",
+  "description": "DELETE de variante inexistente: 404",
+  "request": {
+    "method": "DELETE",
+    "path": "/variants/999"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}

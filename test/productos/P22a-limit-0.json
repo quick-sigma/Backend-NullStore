@@ -1,0 +1,20 @@
+{
+  "id": "P22a",
+  "description": "Parámetro de listado inválido limit=0: 422",
+  "request": {
+    "method": "GET",
+    "path": "/products?limit=0"
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "limit",
+          "code": "invalid_limit"
+        }
+      ]
+    }
+  }
+}

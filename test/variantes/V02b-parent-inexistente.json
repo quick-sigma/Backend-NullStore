@@ -1,0 +1,53 @@
+{
+  "id": "V02b",
+  "description": "parent_id inexistente: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-100011",
+      "barcode": "4006381334303",
+      "price": 19990,
+      "currency": "CLP",
+      "attrs": {},
+      "parent_id": 999
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "parent_id",
+          "code": "not_found"
+        }
+      ]
+    },
+    "db": {
+      "variant": 0
+    }
+  }
+}

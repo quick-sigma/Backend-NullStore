@@ -1,0 +1,37 @@
+{
+  "id": "C07",
+  "description": "PATCH del nombre conserva el slug (inmutable)",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/categories/1",
+    "body": {
+      "name": "Otro nombre"
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "Otro nombre",
+      "slug": "raiz"
+    },
+    "db_rows": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Otro nombre",
+          "slug": "raiz"
+        }
+      ]
+    }
+  }
+}

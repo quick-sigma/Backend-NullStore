@@ -1,0 +1,59 @@
+{
+  "id": "V17c",
+  "description": "PATCH válido de precio de variante",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ref": "v1",
+        "product_ref": "p1",
+        "sku": "NS-900030",
+        "barcode": "4006381334952",
+        "price_clp": 1000,
+        "attrs": {}
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/variants/1",
+    "body": {
+      "price": 2500
+    }
+  },
+  "expect": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "sku": "NS-900030",
+      "price": 2500
+    },
+    "db_rows": {
+      "variant": [
+        {
+          "id": 1,
+          "price_clp": 2500
+        }
+      ]
+    }
+  }
+}

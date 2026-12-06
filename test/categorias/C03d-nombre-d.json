@@ -1,0 +1,26 @@
+{
+  "id": "C03d",
+  "description": "Validación de nombre de categoría (d)",
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Ra\u0007z"
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "name",
+          "code": "invalid_chars"
+        }
+      ]
+    },
+    "db": {
+      "category": 0
+    }
+  }
+}

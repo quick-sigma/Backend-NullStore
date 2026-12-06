@@ -1,0 +1,52 @@
+{
+  "id": "V05",
+  "description": "Moneda EUR no soportada: 422",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-900000",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/products/1/variants",
+    "body": {
+      "sku": "NS-105001",
+      "barcode": "4006381334303",
+      "price": 19990,
+      "currency": "EUR",
+      "attrs": {}
+    }
+  },
+  "expect": {
+    "status": 422,
+    "body": {
+      "code": "validation_error",
+      "errors": [
+        {
+          "field": "currency",
+          "code": "invalid_currency"
+        }
+      ]
+    },
+    "db": {
+      "variant": 0
+    }
+  }
+}

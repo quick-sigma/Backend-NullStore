@@ -1,0 +1,34 @@
+{
+  "id": "C05b",
+  "description": "Tercera Café recibe sufijo -3",
+  "given": {
+    "categories": [
+      {
+        "ref": "c1",
+        "name": "Café",
+        "slug": "cafe"
+      },
+      {
+        "ref": "c2",
+        "name": "Café",
+        "slug": "cafe-2"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "path": "/categories",
+    "body": {
+      "name": "Café"
+    }
+  },
+  "expect": {
+    "status": 201,
+    "body": {
+      "slug": "cafe-3"
+    },
+    "db": {
+      "category": 3
+    }
+  }
+}

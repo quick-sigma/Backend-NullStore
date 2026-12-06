@@ -1,0 +1,59 @@
+{
+  "id": "P20b",
+  "description": "DELETE de producto libre: 204, métrica eliminada y GET posterior 404",
+  "given": {
+    "categories": [
+      {
+        "ref": "cat1",
+        "name": "Raíz",
+        "slug": "raiz"
+      }
+    ],
+    "products": [
+      {
+        "ref": "p1",
+        "name": "Producto base",
+        "sku": "NS-200021",
+        "barcode": "4006381333931",
+        "brand": "Nullstore",
+        "status": "draft",
+        "category_id": {
+          "$ref": "cat1"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "product_ref": "p1",
+        "views": 4
+      }
+    ]
+  },
+  "request": {
+    "method": "DELETE",
+    "path": "/products/1"
+  },
+  "then": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/products/1"
+      },
+      "expect": {
+        "status": 404,
+        "body": {
+          "code": "not_found",
+          "errors": []
+        }
+      }
+    }
+  ],
+  "expect": {
+    "status": 204,
+    "db": {
+      "product": 0,
+      "product_metric": 0,
+      "variant": 0
+    }
+  }
+}

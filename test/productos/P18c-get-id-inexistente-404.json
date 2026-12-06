@@ -1,0 +1,15 @@
+{
+  "id": "P18c",
+  "description": "GET de un id inexistente: 404 con envelope",
+  "request": {
+    "method": "GET",
+    "path": "/products/999999"
+  },
+  "expect": {
+    "status": 404,
+    "body": {
+      "code": "not_found",
+      "errors": []
+    }
+  }
+}
