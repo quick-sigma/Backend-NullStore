@@ -10,7 +10,7 @@ API REST del catálogo construida con [Axum](https://github.com/tokio-rs/axum), 
 | [Axum](https://github.com/tokio-rs/axum) | 0.8 | Framework HTTP y router |
 | [Tokio](https://tokio.rs) | 1 | Runtime asíncrono y servidor TCP |
 | [Serde](https://serde.rs) | 1 | Serialización/deserialización JSON |
-| [rusqlite](https://github.com/rusqlite/rusqlite) | 0.32 | Acceso a SQLite |
+| [rusqlite](https://github.com/rusqlite/rusqlite) | 0.43 | Acceso a SQLite |
 | [utoipa](https://github.com/juhaku/utoipa) | 6 | Especificación OpenAPI desde el código |
 | [utoipa-swagger-ui](https://github.com/juhaku/utoipa) | 10 | Swagger UI servida por la API |
 | [tracing](https://github.com/tokio-rs/tracing) | 0.1 | Logs estructurados |
@@ -127,3 +127,15 @@ cargo test
 - Pool de conexiones de lectura (una por núcleo disponible) y una única conexión de escritura: las lecturas corren en paralelo bajo WAL y las escrituras conservan la atomicidad del dominio (unicidad de SKU, ciclos) en una sección crítica.
 - Las altas de producto (producto + métrica + imágenes + variantes) y los borrados corren en transacción; cualquier error de validación o tasa vencida revierte todo.
 - `product_metric` se crea con el producto y se elimina con él.
+
+## Seguridad y dependencias
+
+Las actualizaciones de seguridad y su justificación se documentan en
+[docs/actualizacion-seguridad-2026-12.md](docs/actualizacion-seguridad-2026-12.md).
+
+Verificación local:
+
+```bash
+cargo audit
+cargo test
+```
